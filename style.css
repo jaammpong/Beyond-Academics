@@ -1,0 +1,372 @@
+/* ==========================================================
+   BEYOND ACADEMICS | ITE 10
+   External stylesheet - Phase 5 (CSS Implementation)
+
+   TABLE OF CONTENTS
+   01. Box-sizing and reset
+   02. Design tokens (colors, fonts, spacing)
+   03. Base typography
+   04. Header
+   05. Navigation
+   06. Page layout (main, sections)
+   07. Home and Cooking (image + text feature)
+   08. Gaming grid
+   09. About Me and Case Study (reading column)
+   10. Footer
+   11. Media query - mobile (390px frame)
+   ========================================================== */
+
+
+/* ==========================================================
+   01. BOX-SIZING AND RESET
+   ========================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==========================================================
+   02. DESIGN TOKENS
+   Swap these values to match the Figma design spec.
+   ========================================================== */
+:root {
+    /* Colors */
+    --color-bg: #0f1420;
+    --color-surface: #182033;
+    --color-border: #2a3550;
+    --color-text: #f2f4f8;
+    --color-text-muted: #aab3c5;
+    --color-accent: #ff4655;
+    --color-accent-soft: #ffb3ba;
+
+    /* Fonts */
+    --font-body: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-heading: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* Font sizes (desktop) */
+    --fs-h1: 56px;
+    --fs-h2: 36px;
+    --fs-h3: 24px;
+    --fs-body: 18px;
+    --fs-small: 15px;
+
+    /* Spacing */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 48px;
+    --space-xl: 80px;
+
+    /* Layout */
+    --content-width: 1200px;
+    --reading-width: 760px;
+    --radius: 16px;
+}
+
+
+/* ==========================================================
+   03. BASE TYPOGRAPHY
+   ========================================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.7;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: var(--fs-h2);
+    color: var(--color-text);
+}
+
+h3 {
+    font-size: var(--fs-h3);
+    color: var(--color-accent-soft);
+    margin-top: var(--space-md);
+}
+
+p {
+    color: var(--color-text-muted);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    font-size: var(--fs-small);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   04. HEADER
+   ========================================================== */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+}
+
+.site-header h1 {
+    font-size: var(--fs-h1);
+    letter-spacing: 2px;
+    color: var(--color-text);
+}
+
+.site-header p {
+    font-size: var(--fs-body);
+    color: var(--color-accent-soft);
+}
+
+
+/* ==========================================================
+   05. NAVIGATION
+   The "|" separators in the HTML are plain text, so they
+   become flex items and are styled with the nav color.
+   ========================================================== */
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-border);
+}
+
+.site-nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 600;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 8px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a:focus {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+}
+
+
+/* ==========================================================
+   06. PAGE LAYOUT
+   ========================================================== */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.section > h2 {
+    padding-bottom: var(--space-xs);
+    border-bottom: 3px solid var(--color-accent);
+    align-self: flex-start;
+}
+
+
+/* ==========================================================
+   07. HOME AND COOKING (image + text side by side)
+   Image on the left, heading and text on the right.
+   ========================================================== */
+.section-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-lg);
+    row-gap: var(--space-sm);
+    align-items: start;
+}
+
+.section-feature > h2 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.section-feature > p {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.section-feature > figure {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.section-feature > figure img {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+}
+
+
+/* ==========================================================
+   08. GAMING GRID
+   Five game cards in one row on desktop.
+   ========================================================== */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-md);
+}
+
+.games-grid figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+.games-grid img {
+    width: 100%;
+    aspect-ratio: 277 / 375;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+
+/* ==========================================================
+   09. ABOUT ME AND CASE STUDY (reading column)
+   ========================================================== */
+.section-reading {
+    max-width: var(--reading-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+blockquote {
+    padding: var(--space-md);
+    border-left: 4px solid var(--color-accent);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-style: italic;
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+
+/* ==========================================================
+   10. FOOTER
+   ========================================================== */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+    padding: var(--space-lg) var(--space-md);
+    background-color: var(--color-surface);
+    border-top: 3px solid var(--color-accent);
+}
+
+.site-footer p {
+    font-size: var(--fs-small);
+}
+
+
+/* ==========================================================
+   11. MEDIA QUERY - MOBILE (Figma frame 390px)
+   Desktop frame is 1440px (default styles above).
+   ========================================================== */
+@media (max-width: 768px) {
+    :root {
+        --fs-h1: 34px;
+        --fs-h2: 28px;
+        --fs-h3: 21px;
+        --fs-body: 16px;
+        --space-lg: 32px;
+        --space-xl: 48px;
+    }
+
+    .site-nav {
+        gap: var(--space-xs);
+    }
+
+    main {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    /* Stack image and text */
+    .section-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .section-feature > h2,
+    .section-feature > p,
+    .section-feature > figure {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    /* Order: heading, text, image */
+    .section-feature > h2 {
+        order: 1;
+    }
+
+    .section-feature > p {
+        order: 2;
+    }
+
+    .section-feature > figure {
+        order: 3;
+    }
+
+    /* Game cards: two per row */
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-sm);
+    }
+
+    .section-reading {
+        padding: var(--space-md);
+    }
+}
